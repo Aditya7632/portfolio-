@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya Kumar | MCA Data Science & Software Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        accent: {
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 8s infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -40px) scale(1.08)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(12px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300 overflow-x-hidden">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-brand-500/15 dark:bg-brand-600/15 rounded-full blur-3xl animate-blob"></div>
+        <div class="absolute top-[30%] right-[-10%] w-96 h-96 bg-accent-500/15 dark:bg-accent-500/10 rounded-full blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-[-10%] left-[25%] w-96 h-96 bg-purple-500/15 dark:bg-purple-600/10 rounded-full blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white font-mono font-bold text-lg shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                    AK
+                </div>
+                <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+                    Aditya<span class="text-brand-500">.dev</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">About</a>
+                <a href="#skills" class="text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Skills</a>
+                <a href="#projects" class="text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Projects</a>
+                <a href="#profiles" class="text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Profiles</a>
+                <a href="#contact" class="text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Action Controls: Theme Toggle & Mobile Menu Button -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition-all">
+                    <i id="theme-icon" class="fa-solid fa-sun text-amber-400 text-base"></i>
+                </button>
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium shadow-sm shadow-brand-600/20 transition-all">
+                    <span>Get in Touch</span>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-2">
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+            <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+            <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+            <a href="#profiles" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Coding Profiles</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-brand-600 dark:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="home" class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 lg:pt-28 lg:pb-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-500/10 border border-brand-200 dark:border-brand-500/20 text-brand-700 dark:text-brand-300 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span>
+                        <span>MCA (Data Science) • Dev Sanskriti Vishwavidyalaya</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+                        Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-indigo-400 to-accent-400">Aditya Kumar</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl font-medium text-slate-600 dark:text-slate-300">
+                        Data Science Post-Graduate &amp; Software Developer building intelligent analytics systems, scalable algorithms, and clean Python architectures.
+                    </p>
+
+                    <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Based in Haridwar, India. Passionate about transforming raw educational and operational datasets into actionable insights through machine learning, statistical modeling, and modern software engineering.
+                    </p>
+
+                    <!-- Primary Hero CTAs -->
+                    <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                        <a href="#projects" class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-brand-600/25 flex items-center gap-2 transition-all hover:-translate-y-0.5">
+                            <span>Explore Projects</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="https://github.com/Aditya7632" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-800 font-semibold text-sm sm:text-base flex items-center gap-2.5 transition-all hover:-translate-y-0.5">
+                            <i class="fa-brands fa-github text-lg"></i>
+                            <span>GitHub (@Aditya7632)</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Metrics -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200/80 dark:border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-mono">60+</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Python Lab Modules</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-mono">MCA</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Data Science Track</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-mono">AI/ML</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Analytics &amp; Cloud</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Terminal / Code Card -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden text-left">
+                        <!-- Window Top Bar -->
+                        <div class="px-4 py-3 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">aditya_profile.py</span>
+                            <span class="text-xs font-mono text-accent-400">Python 3.12</span>
+                        </div>
+                        <!-- Code Content -->
+                        <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-300">
+<pre><code><span class="text-indigo-400">class</span> <span class="text-amber-300">DataScientistDeveloper</span>:
+    <span class="text-indigo-400">def</span> <span class="text-sky-400">__init__</span>(<span class="text-rose-400">self</span>):
+        <span class="text-rose-400">self</span>.name = <span class="text-emerald-400">"Aditya Kumar"</span>
+        <span class="text-rose-400">self</span>.degree = <span class="text-emerald-400">"MCA (Data Science)"</span>
+        <span class="text-rose-400">self</span>.university = <span class="text-emerald-400">"DSVV, Haridwar"</span>
+        <span class="text-rose-400">self</span>.core_stack = [
+            <span class="text-emerald-400">"Python"</span>, <span class="text-emerald-400">"Data Science"</span>,
+            <span class="text-emerald-400">"Algorithms"</span>, <span class="text-emerald-400">"MySQL"</span>, <span class="text-emerald-400">"Cloud"</span>
+        ]
+
+    <span class="text-indigo-400">def</span> <span class="text-sky-400">current_focus</span>(<span class="text-rose-400">self</span>):
+        <span class="text-indigo-400">return</span> {
+            <span class="text-emerald-400">"flagship"</span>: <span class="text-emerald-400">"Vidya Analytics"</span>,
+            <span class="text-emerald-400">"hackathon"</span>: <span class="text-emerald-400">"DSVV Innovate 2026"</span>,
+            <span class="text-emerald-400">"status"</span>: <span class="text-accent-400">"Open to Opportunities"</span>
+        }</code></pre>
+                        </div>
+                        <!-- Terminal Footer -->
+                        <div class="px-5 py-3 bg-slate-950/60 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+                            <span><i class="fa-solid fa-code-branch text-brand-400 mr-1.5"></i>main</span>
+                            <span class="text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Ready to deploy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/50 dark:bg-slate-900/30">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">01. Background</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">About Me</h2>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md">
+                        Bridging strong theoretical foundations in Computer Applications with modern Data Science methodologies.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Narrative Bio -->
+                    <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+                        <div class="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+                            <p>
+                                I am <strong class="text-slate-900 dark:text-white font-semibold">Aditya Kumar</strong>, a Master of Computer Applications (MCA) student specializing in <strong class="text-brand-600 dark:text-brand-400 font-semibold">Data Science</strong> at <strong class="text-slate-900 dark:text-white font-semibold">Dev Sanskriti Vishwavidyalaya (DSVV), Haridwar</strong>.
+                            </p>
+                            <p>
+                                My academic journey combines rigorous training in software engineering, database management systems, and algorithmic problem-solving with hands-on applications in predictive analytics, data visualization, and cloud-ready architectures.
+                            </p>
+                            <p>
+                                Whether designing student performance analytics platforms like <em>Vidya Analytics</em>, building structured Python programming repositories, or prototyping AI-driven solutions for campus hackathons, I focus on writing clean, reproducible, and impactful code.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">
+                                <i class="fa-solid fa-location-dot text-brand-500"></i> Haridwar, Uttarakhand, India
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">
+                                <i class="fa-solid fa-graduation-cap text-accent-500"></i> Post-Graduate Scholar
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Education & Academic Timeline Card -->
+                    <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-brand-500/10 text-brand-500 flex items-center justify-center">
+                                <i class="fa-solid fa-building-columns text-sm"></i>
+                            </span>
+                            Academic Focus
+                        </h3>
+
+                        <div class="relative pl-6 border-l-2 border-brand-500/30 space-y-6">
+                            <!-- Current Degree -->
+                            <div class="relative">
+                                <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-brand-500 ring-4 ring-white dark:ring-slate-900"></span>
+                                <span class="text-xs font-mono font-semibold text-brand-600 dark:text-brand-400">Post-Graduation (Current)</span>
+                                <h4 class="text-base font-bold text-slate-900 dark:text-white mt-0.5">MCA — Data Science</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Dev Sanskriti Vishwavidyalaya, Haridwar</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-500 mt-2 leading-relaxed">
+                                    Specialization in Machine Learning, Statistical Data Analysis, Cloud Computing, Advanced Algorithms, and Relational Database Systems.
+                                </p>
+                            </div>
+
+                            <!-- Core Focus Areas -->
+                            <div class="relative">
+                                <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-accent-500 ring-4 ring-white dark:ring-slate-900"></span>
+                                <span class="text-xs font-mono font-semibold text-accent-600 dark:text-accent-400">Research &amp; Practice</span>
+                                <h4 class="text-base font-bold text-slate-900 dark:text-white mt-0.5">Applied AI &amp; EdTech Analytics</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                                    Developing data pipelines for academic outcome evaluation and participating in institutional innovation challenges.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">02. Technical Arsenal</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Skills &amp; Technologies</h2>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md">
+                    Core competencies across software development, data science workflows, databases, and cloud platforms.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Skill 1: Python -->
+                <div class="group rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 hover:border-brand-500/50 dark:hover:border-brand-500/50 transition-all shadow-sm hover:shadow-md">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-xl">
+                            <i class="fa-brands fa-python"></i>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Core Language</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Python Programming</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                        Object-oriented design, functional paradigms, file automation, scripting, and clean modular architecture.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Python 3</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">OOP</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Jupyter</span>
+                    </div>
+                </div>
+
+                <!-- Skill 2: Data Science -->
+                <div class="group rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 hover:border-brand-500/50 dark:hover:border-brand-500/50 transition-all shadow-sm hover:shadow-md">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Specialization</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Data Science &amp; ML</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                        Exploratory data analysis, feature engineering, predictive modeling, and interactive visual reporting.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Pandas</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">NumPy</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Scikit-Learn</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Matplotlib</span>
+                    </div>
+                </div>
+
+                <!-- Skill 3: Cloud Computing -->
+                <div class="group rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 hover:border-brand-500/50 dark:hover:border-brand-500/50 transition-all shadow-sm hover:shadow-md">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-cloud"></i>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Infrastructure</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Cloud Computing</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                        Understanding of cloud service models (IaaS/PaaS/SaaS), virtualization, distributed storage, and app deployment.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Cloud Architecture</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Virtualization</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Deployment</span>
+                    </div>
+                </div>
+
+                <!-- Skill 4: Data Structures & Algorithms -->
+                <div class="group rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 hover:border-brand-500/50 dark:hover:border-brand-500/50 transition-all shadow-sm hover:shadow-md">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-accent-500/10 text-accent-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Problem Solving</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Algorithms &amp; DSA</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                        Time/space complexity optimization, trees, graphs, dynamic programming, and competitive coding on LeetCode.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Data Structures</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Complexity</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">LeetCode</span>
+                    </div>
+                </div>
+
+                <!-- Skill 5: MySQL / DBMS -->
+                <div class="group rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 hover:border-brand-500/50 dark:hover:border-brand-500/50 transition-all shadow-sm hover:shadow-md">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Data Storage</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">MySQL &amp; DBMS</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                        Relational schema normalization, complex analytical SQL queries, indexing, transactions, and data integrity.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">MySQL</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">RDBMS</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Query Optimization</span>
+                    </div>
+                </div>
+
+                <!-- Skill 6: Git & GitHub -->
+                <div class="group rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 hover:border-brand-500/50 dark:hover:border-brand-500/50 transition-all shadow-sm hover:shadow-md">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-xl">
+                            <i class="fa-brands fa-git-alt"></i>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Version Control</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Git &amp; GitHub</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                        Branching workflows, pull request reviews, collaborative open-source repository management, and documentation.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Git CLI</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">GitHub</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Markdown Docs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SHOWCASE SECTION -->
+        <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/50 dark:bg-slate-900/30">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">03. Featured Work</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Projects Showcase</h2>
+                    </div>
+
+                    <!-- Interactive Category Filter Tabs -->
+                    <div id="project-filters" class="flex flex-wrap gap-2">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-brand-600 text-white shadow-sm transition-all">
+                            All Projects
+                        </button>
+                        <button data-filter="data-science" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 transition-all">
+                            Data Science &amp; AI
+                        </button>
+                        <button data-filter="python" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 transition-all">
+                            Python &amp; Academics
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    
+                    <!-- Project 1: Vidya Analytics -->
+                    <article data-category="data-science python" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <!-- Visual Header Banner -->
+                        <div class="h-44 bg-gradient-to-br from-brand-600 via-indigo-600 to-violet-700 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute right-[-15px] bottom-[-15px] text-white/10 text-8xl">
+                                <i class="fa-solid fa-chart-pie"></i>
+                            </div>
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white text-xs font-mono">Data Analytics</span>
+                                <span class="w-8 h-8 rounded-lg bg-white/15 backdrop-blur-sm text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-graduation-cap text-sm"></i>
+                                </span>
+                            </div>
+                            <div class="relative z-10">
+                                <h3 class="text-xl font-bold text-white tracking-tight">Vidya Analytics</h3>
+                                <p class="text-indigo-100 text-xs mt-0.5">Student Performance Analytics System</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                            <div class="space-y-3">
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    An end-to-end academic analytics platform designed to evaluate student performance trends, attendance correlations, and early intervention indicators using Python and SQL.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300">Python</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300">Pandas</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300">MySQL</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300">Visualization</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                                <button onclick="openProjectModal('vidya')" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 dark:hover:bg-brand-600 text-white text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                                    <span>View Case Study</span>
+                                    <i class="fa-solid fa-up-right-from-square text-xs"></i>
+                                </button>
+                                <a href="https://github.com/Aditya7632" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-400 transition-colors">
+                                    <i class="fa-brands fa-github text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: CS107PSP Python Programming Lab -->
+                    <article data-category="python" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <!-- Visual Header Banner -->
+                        <div class="h-44 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute right-[-15px] bottom-[-15px] text-white/10 text-8xl">
+                                <i class="fa-brands fa-python"></i>
+                            </div>
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white text-xs font-mono">60 Exercises • 5 Units</span>
+                                <span class="w-8 h-8 rounded-lg bg-white/15 backdrop-blur-sm text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-code text-sm"></i>
+                                </span>
+                            </div>
+                            <div class="relative z-10">
+                                <h3 class="text-xl font-bold text-white tracking-tight">CS107PSP Python Lab</h3>
+                                <p class="text-teal-100 text-xs mt-0.5">Structured Academic Programming Repository</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                            <div class="space-y-3">
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    A comprehensive, well-documented GitHub repository containing 60 structured Python programming exercises organized systematically across 5 core academic units.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-teal-50 dark:bg-teal-500/10 text-teal-700 dark:text-teal-300">Python 3</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-teal-50 dark:bg-teal-500/10 text-teal-700 dark:text-teal-300">Data Structures</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-teal-50 dark:bg-teal-500/10 text-teal-700 dark:text-teal-300">OOP</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-teal-50 dark:bg-teal-500/10 text-teal-700 dark:text-teal-300">GitHub</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                                <button onclick="openProjectModal('cs107psp')" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-teal-600 dark:hover:bg-teal-600 text-white text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                                    <span>Explore Units</span>
+                                    <i class="fa-solid fa-up-right-from-square text-xs"></i>
+                                </button>
+                                <a href="https://github.com/Aditya7632" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-teal-500 dark:hover:text-teal-400 transition-colors">
+                                    <i class="fa-brands fa-github text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: DSVV Innovate 2026 Hackathon -->
+                    <article data-category="data-science" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <!-- Visual Header Banner -->
+                        <div class="h-44 bg-gradient-to-br from-amber-500 via-orange-600 to-rose-600 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute right-[-15px] bottom-[-15px] text-white/10 text-8xl">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white text-xs font-mono">Hackathon • AI</span>
+                                <span class="w-8 h-8 rounded-lg bg-white/15 backdrop-blur-sm text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-trophy text-sm"></i>
+                                </span>
+                            </div>
+                            <div class="relative z-10">
+                                <h3 class="text-xl font-bold text-white tracking-tight">DSVV Innovate 2026</h3>
+                                <p class="text-amber-100 text-xs mt-0.5">Applied AI Solutions Prototype</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                            <div class="space-y-3">
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Developed rapid AI-powered workflows and intelligent decision-support prototypes during the Dev Sanskriti Vishwavidyalaya Innovate 2026 Hackathon.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300">Artificial Intelligence</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300">Python</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300">Rapid Prototyping</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                                <button onclick="openProjectModal('hackathon')" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-orange-600 dark:hover:bg-orange-600 text-white text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                                    <span>View Project Details</span>
+                                    <i class="fa-solid fa-up-right-from-square text-xs"></i>
+                                </button>
+                                <a href="https://github.com/Aditya7632" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-orange-500 dark:hover:text-orange-400 transition-colors">
+                                    <i class="fa-brands fa-github text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CODING PROFILES SECTION -->
+        <section id="profiles" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">04. Developer Ecosystem</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Code &amp; Problem Solving</h2>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md">
+                    Explore my open-source repositories, academic labs, and algorithmic problem-solving journey.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- GitHub Card -->
+                <a href="https://github.com/Aditya7632" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 flex items-start justify-between gap-4 hover:border-slate-900 dark:hover:border-white transition-all shadow-sm hover:shadow-lg">
+                    <div class="space-y-3">
+                        <div class="inline-flex items-center gap-2.5">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center text-2xl">
+                                <i class="fa-brands fa-github"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">GitHub</h3>
+                                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">@Aditya7632</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Home to <strong>Vidya Analytics</strong>, the <strong>CS107PSP Python Programming Lab</strong> (60 exercises across 5 units), Data Science notebooks, and hackathon prototypes.
+                        </p>
+                        <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-600 dark:text-brand-400 group-hover:translate-x-1 transition-transform pt-1">
+                            <span>Visit GitHub Profile</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- LeetCode Card -->
+                <a href="https://leetcode.com/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 flex items-start justify-between gap-4 hover:border-amber-500 dark:hover:border-amber-500 transition-all shadow-sm hover:shadow-lg">
+                    <div class="space-y-3">
+                        <div class="inline-flex items-center gap-2.5">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">LeetCode</h3>
+                                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Algorithms &amp; Data Structures</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Consistent practice in Python algorithmic problem solving, arrays, hash maps, trees, dynamic programming, and time-complexity optimization.
+                        </p>
+                        <div class="inline-flex items-center gap-2 text-xs font-semibold text-amber-600 dark:text-amber-400 group-hover:translate-x-1 transition-transform pt-1">
+                            <span>View LeetCode Profile</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/50 dark:bg-slate-900/30">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Contact Info Left -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">05. Connect</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Let's Build Something Meaningful</h2>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Whether you have an opportunity in Data Science, Python development, research collaboration, or want to discuss a project, feel free to reach out.
+                        </p>
+
+                        <div class="space-y-4 pt-2">
+                            <!-- Location -->
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Location</div>
+                                    <div class="text-sm font-semibold text-slate-900 dark:text-white">Dev Sanskriti Vishwavidyalaya, Haridwar</div>
+                                </div>
+                            </div>
+
+                            <!-- Copyable Handle / Email -->
+                            <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <div class="flex items-center gap-4 min-w-0">
+                                    <div class="w-10 h-10 rounded-xl bg-accent-500/10 text-accent-500 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div class="truncate">
+                                        <div class="text-xs text-slate-500 dark:text-slate-400">Direct Email</div>
+                                        <div id="email-text" class="text-sm font-mono font-semibold text-slate-900 dark:text-white truncate">aditya.kumar.ds@dsvv.ac.in</div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="copyEmail()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white text-slate-700 dark:text-slate-300 text-xs font-medium transition-colors shrink-0">
+                                    <i class="fa-regular fa-copy mr-1"></i>Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Contact Form Right -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Your Name</label>
+                                    <input type="text" id="sender-name" required placeholder="e.g. Dr. Sharma / Recruiter" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                                </div>
+                                <div>
+                                    <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Email Address</label>
+                                    <input type="email" id="sender-email" required placeholder="you@organization.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sender-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Topic</label>
+                                <select id="sender-subject" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                                    <option value="Internship / Role Opportunity">Data Science / Software Internship or Role</option>
+                                    <option value="Project Collaboration">Project or Research Collaboration</option>
+                                    <option value="Hackathon / Tech Discussion">Hackathon or Technical Discussion</option>
+                                    <option value="General Inquiry">General Message</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Message</label>
+                                <textarea id="sender-message" rows="4" required placeholder="Write your message for Aditya..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 flex items-center justify-center gap-2 transition-all">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Message</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-8 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-950">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900 dark:text-white">Aditya Kumar</span>
+                <span>•</span>
+                <span>MCA (Data Science), DSVV Haridwar</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="https://github.com/Aditya7632" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500 transition-colors flex items-center gap-1.5">
+                    <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="https://leetcode.com/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-500 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-code"></i> LeetCode
+                </a>
+                <a href="#home" class="hover:text-brand-500 transition-colors flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-up"></i> Top
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PROJECT CASE STUDY MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-fade-in">
+            <!-- Modal Header -->
+            <div id="modal-banner" class="p-6 bg-gradient-to-r from-brand-600 to-indigo-600 text-white flex items-start justify-between gap-4">
+                <div>
+                    <span id="modal-tag" class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-mono mb-2">Category</span>
+                    <h3 id="modal-title" class="text-2xl font-bold">Project Title</h3>
+                    <p id="modal-subtitle" class="text-xs sm:text-sm text-white/85 mt-1">Project Subtitle</p>
+                </div>
+                <button onclick="closeProjectModal()" aria-label="Close Modal" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-7 space-y-5 max-h-[75vh] overflow-y-auto">
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Overview</h4>
+                    <p id="modal-description" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-2">Key Highlights &amp; Architecture</h4>
+                    <ul id="modal-highlights" class="space-y-2 text-sm text-slate-600 dark:text-slate-300"></ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-2">Technologies Used</h4>
+                    <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-end gap-3">
+                    <button onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        Close
+                    </button>
+                    <a id="modal-github-link" href="https://github.com/Aditya7632" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors">
+                        <i class="fa-brands fa-github"></i>
+                        <span>View on GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION BANNER (Replaces alert) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl border border-slate-800 dark:border-slate-200 text-sm font-medium">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600 text-base"></i>
+            <span id="toast-message">Action completed successfully!</span>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // 1. Dark / Light Mode Toggle with Persistence
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        function applyTheme(isDark) {
+            if (isDark) {
+                htmlEl.classList.add('dark');
+                themeIcon.className = 'fa-solid fa-sun text-amber-400 text-base';
+            } else {
+                htmlEl.classList.remove('dark');
+                themeIcon.className = 'fa-solid fa-moon text-slate-700 text-base';
+            }
+        }
+
+        // Initialize theme (Defaults to sleek dark mode)
+        const savedTheme = localStorage.getItem('aditya-portfolio-theme');
+        applyTheme(savedTheme ? savedTheme === 'dark' : true);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const willBeDark = !htmlEl.classList.contains('dark');
+            applyTheme(willBeDark);
+            localStorage.setItem('aditya-portfolio-theme', willBeDark ? 'dark' : 'light');
+        });
+
+        // 2. Mobile Navigation Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. Project Filtering Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset button styles
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                });
+
+                // Activate selected button
+                btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                btn.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
+
+                const selectedCategory = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    const cardCategories = card.getAttribute('data-category').split(' ');
+                    if (selectedCategory === 'all' || cardCategories.includes(selectedCategory)) {
+                        card.classList.remove('hidden');
+                        card.classList.add('animate-fade-in');
+                    } else {
+                        card.classList.add('hidden');
+                        card.classList.remove('animate-fade-in');
+                    }
+                });
+            });
+        });
+
+        // 4. Interactive Project Details Modal Data & Controls
+        const projectDetails = {
+            vidya: {
+                tag: 'Data Science & EdTech Analytics',
+                title: 'Vidya Analytics',
+                subtitle: 'Student Performance Analytics & Early-Warning System',
+                bannerGradient: 'from-brand-600 via-indigo-600 to-violet-700',
+                description: 'Vidya Analytics is a data-driven academic intelligence system built to aggregate, clean, and analyze student assessment records, attendance logs, and subject-wise progress. It empowers educators to identify learning bottlenecks and support at-risk students proactively.',
+                highlights: [
+                    'Automated data ingestion and preprocessing pipeline using Pandas and NumPy.',
+                    'Relational database schema designed in MySQL for multi-semester grade and attendance tracking.',
+                    'Statistical correlation analysis between attendance consistency and examination scores.',
+                    'Clear visual dashboards summarizing cohort distributions and individual student trajectories.'
+                ],
+                tech: ['Python', 'Pandas', 'NumPy', 'MySQL', 'Matplotlib', 'Data Storytelling'],
+                github: 'https://github.com/Aditya7632'
+            },
+            cs107psp: {
+                tag: 'Academic Curriculum & Open Source',
+                title: 'CS107PSP Python Programming Lab',
+                subtitle: '60 Structured Programming Exercises Across 5 Comprehensive Units',
+                bannerGradient: 'from-emerald-600 via-teal-600 to-cyan-700',
+                description: 'A meticulously organized GitHub repository covering the complete CS107PSP Problem Solving with Python laboratory curriculum. Built as a clean reference and practice benchmark with 60 modular exercises spanning 5 progressive units.',
+                highlights: [
+                    'Unit 1 & 2: Core Python syntax, control flow, mathematical algorithms, and string manipulation.',
+                    'Unit 3: Built-in data structures including lists, tuples, sets, dictionaries, and comprehensions.',
+                    'Unit 4: Modular functions, recursion, lambda expressions, and exception handling.',
+                    'Unit 5: File I/O operations, Object-Oriented Programming (OOP), and standard library integration.'
+                ],
+                tech: ['Python 3', 'Algorithms', 'Data Structures', 'OOP', 'File Handling', 'Git & GitHub'],
+                github: 'https://github.com/Aditya7632'
+            },
+            hackathon: {
+                tag: 'Hackathon Innovation • 2026',
+                title: 'DSVV Innovate 2026 Hackathon',
+                subtitle: 'AI-Powered Solutions for Real-World & Campus Challenges',
+                bannerGradient: 'from-amber-500 via-orange-600 to-rose-600',
+                description: 'Participated in the flagship DSVV Innovate 2026 Hackathon at Dev Sanskriti Vishwavidyalaya, collaborating under tight deadlines to conceptualize, architect, and demonstrate intelligent AI-backed problem-solving workflows.',
+                highlights: [
+                    'Translated real-world problem statements into an actionable data and AI pipeline.',
+                    'Engineered rapid Python prototypes integrating intelligent classification and data insights.',
+                    'Focused on practical usability, scalability, and clean technical presentation.'
+                ],
+                tech: ['Artificial Intelligence', 'Python', 'Machine Learning', 'System Design', 'Team Collaboration'],
+                github: 'https://github.com/Aditya7632'
+            }
+        };
+
+        const modalEl = document.getElementById('project-modal');
+        const modalBanner = document.getElementById('modal-banner');
+        const modalTag = document.getElementById('modal-tag');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        const modalDescription = document.getElementById('modal-description');
+        const modalHighlights = document.getElementById('modal-highlights');
+        const modalTech = document.getElementById('modal-tech');
+        const modalGithubLink = document.getElementById('modal-github-link');
+
+        function openProjectModal(projectKey) {
+            const data = projectDetails[projectKey];
+            if (!data) return;
+
+            modalBanner.className = `p-6 bg-gradient-to-r ${data.bannerGradient} text-white flex items-start justify-between gap-4`;
+            modalTag.textContent = data.tag;
+            modalTitle.textContent = data.title;
+            modalSubtitle.textContent = data.subtitle;
+            modalDescription.textContent = data.description;
+            modalGithubLink.href = data.github;
+
+            modalHighlights.innerHTML = data.highlights.map(item => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-brand-500 mt-1 text-xs shrink-0"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            modalTech.innerHTML = data.tech.map(t => `
+                <span class="px-3 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${t}</span>
+            `).join('');
+
+            modalEl.classList.remove('hidden');
+            modalEl.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            modalEl.classList.add('hidden');
+            modalEl.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking backdrop or pressing Escape
+        modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) closeProjectModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        });
+
+        // 5. Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3200);
+        }
+
+        // 6. Copy Email Functionality (Using document.execCommand for iframe compatibility)
+        function copyEmail() {
+            const emailText = document.getElementById('email-text').textContent;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Email address copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy email automatically.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 7. Interactive Contact Form Submission
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            showToast(`Thank you, ${name}! Your message has been recorded.`);
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
